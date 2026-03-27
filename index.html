@@ -2,187 +2,390 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Historic You!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: Georgia, serif;
-      background: #f5e6c8;
+      font-family: 'Lora', Georgia, serif;
+      min-height: 100vh;
+      background: #1a0f00;
+      background-image:
+        radial-gradient(ellipse at top, #3d1f00 0%, #1a0f00 60%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 40px 20px;
-      min-height: 100vh;
-      margin: 0;
+      padding: 40px 20px 60px;
     }
-    h1 { color: #5a3e1b; margin-bottom: 5px; }
-    p.subtitle { color: #7a5c2e; margin-bottom: 30px; }
 
-    .form-box {
-      background: #fff8ee;
-      border: 2px solid #c8a96e;
-      border-radius: 10px;
-      padding: 25px 30px;
-      width: 100%;
-      max-width: 420px;
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
     }
-    label { display: block; margin-top: 15px; color: #5a3e1b; font-weight: bold; }
+    .header .scroll-icon {
+      font-size: 52px;
+      display: block;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 2px 8px rgba(200,140,40,0.5));
+    }
+    .header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.4rem;
+      color: #f0c060;
+      text-shadow: 0 2px 12px rgba(200,120,0,0.6);
+      letter-spacing: 2px;
+    }
+    .header p {
+      color: #c8a060;
+      font-style: italic;
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: linear-gradient(160deg, #fdf3dc 0%, #f5e4b8 60%, #eddfa0 100%);
+      border: 2px solid #c8a050;
+      border-radius: 12px;
+      box-shadow:
+        0 8px 32px rgba(0,0,0,0.5),
+        inset 0 1px 0 rgba(255,255,255,0.6);
+      padding: 30px 32px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    /* ── Form ── */
+    .form-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: #7a4a10;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    label {
+      display: block;
+      margin-top: 16px;
+      color: #5a3a0a;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
     input {
       width: 100%;
-      padding: 8px;
-      margin-top: 5px;
-      border: 1px solid #c8a96e;
-      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 6px;
+      border: 1.5px solid #c8a050;
+      border-radius: 8px;
       font-size: 15px;
-      box-sizing: border-box;
-      background: #fffdf7;
+      font-family: 'Lora', serif;
+      background: rgba(255,255,255,0.6);
+      color: #3d2200;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    button {
-      margin-top: 20px;
+    input:focus {
+      border-color: #8b5e1a;
+      box-shadow: 0 0 0 3px rgba(139,94,26,0.15);
+    }
+    .btn-main {
+      margin-top: 24px;
       width: 100%;
-      padding: 12px;
-      background: #8b5e3c;
-      color: white;
+      padding: 13px;
+      background: linear-gradient(135deg, #8b5e1a 0%, #6b3e0a 100%);
+      color: #fde8a0;
       border: none;
       border-radius: 8px;
-      font-size: 16px;
-      cursor: pointer;
-      font-family: Georgia, serif;
-    }
-    button:hover { background: #6b4226; }
-
-    .story-box {
-      display: none;
-      margin-top: 30px;
-      background: #fff8ee;
-      border: 2px solid #c8a96e;
-      border-radius: 10px;
-      padding: 25px 30px;
-      width: 100%;
-      max-width: 420px;
-    }
-    .era-label {
-      font-size: 13px;
-      color: #9a7040;
-      text-transform: uppercase;
+      font-size: 1rem;
+      font-family: 'Cinzel', serif;
       letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.15s, box-shadow 0.15s;
     }
-    .era-title {
-      font-size: 22px;
-      color: #5a3e1b;
-      font-weight: bold;
-      margin: 5px 0 15px;
+    .btn-main:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
     }
+    .btn-main:active { transform: translateY(0); }
+
+    /* ── Story Card ── */
+    .story-card {
+      display: none;
+      margin-top: 24px;
+      width: 100%;
+      max-width: 480px;
+      animation: fadeIn 0.5s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .era-banner {
+      background: linear-gradient(135deg, #6b3e0a 0%, #4a2500 100%);
+      border-radius: 12px 12px 0 0;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .era-emoji { font-size: 2.4rem; }
+    .era-info {}
+    .era-label-top {
+      font-size: 0.7rem;
+      color: #c8a060;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .era-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: #fde8a0;
+      margin-top: 2px;
+    }
+    .era-location {
+      font-size: 0.82rem;
+      color: #d4a860;
+      font-style: italic;
+      margin-top: 2px;
+    }
+
+    .story-body {
+      background: linear-gradient(160deg, #fdf3dc 0%, #f5e4b8 100%);
+      border: 2px solid #c8a050;
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 24px 28px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    .your-name-tag {
+      display: inline-block;
+      background: #8b5e1a;
+      color: #fde8a0;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
     .story-text {
-      color: #3d2b0e;
-      line-height: 1.7;
-      font-size: 15px;
+      color: #3d2200;
+      line-height: 1.85;
+      font-size: 0.97rem;
     }
-    .try-again {
-      margin-top: 15px;
-      background: #c8a96e;
+
+    .divider {
+      border: none;
+      border-top: 1px solid #c8a050;
+      margin: 18px 0;
+      opacity: 0.5;
     }
-    .try-again:hover { background: #a0803a; }
+
+    .btn-retry {
+      width: 100%;
+      padding: 11px;
+      background: transparent;
+      color: #7a4a10;
+      border: 1.5px solid #c8a050;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-retry:hover {
+      background: #c8a050;
+      color: #fff8ee;
+    }
   </style>
 </head>
 <body>
 
-  <h1>⏳ Historic You!</h1>
-  <p class="subtitle">What were you doing thousands of years ago?</p>
+  <div class="header">
+    <span class="scroll-icon">📜</span>
+    <h1>Historic You</h1>
+    <p>What were you doing thousands of years ago?</p>
+  </div>
 
-  <div class="form-box">
+  <div class="card">
+    <div class="form-title">Enter Your Details</div>
+
+    <label>Your Name</label>
+    <input type="text" id="name" placeholder="e.g. Rahul">
+
     <label>Date of Birth</label>
     <input type="date" id="dob">
 
     <label>Place of Birth</label>
-    <input type="text" id="place" placeholder="e.g. Mumbai, India">
+    <input type="text" id="place" placeholder="e.g. Bangkok, Thailand">
 
-    <button onclick="generateStory()">Discover My Past Life</button>
+    <button class="btn-main" onclick="generateStory()">⚡ Discover My Past Life</button>
   </div>
 
-  <div class="story-box" id="storyBox">
-    <div class="era-label">You lived in...</div>
-    <div class="era-title" id="eraTitle"></div>
-    <div class="story-text" id="storyText"></div>
-    <button class="try-again" onclick="generateStory()">Try Another Era</button>
+  <div class="story-card" id="storyCard">
+    <div class="era-banner">
+      <div class="era-emoji" id="eraEmoji"></div>
+      <div class="era-info">
+        <div class="era-label-top">You lived in...</div>
+        <div class="era-name" id="eraName"></div>
+        <div class="era-location" id="eraLocation"></div>
+      </div>
+    </div>
+    <div class="story-body">
+      <div class="your-name-tag" id="historicNameTag"></div>
+      <div class="story-text" id="storyText"></div>
+      <hr class="divider">
+      <button class="btn-retry" onclick="generateStory()">🎲 Try Another Era</button>
+    </div>
   </div>
 
   <script>
     const eras = [
       {
-        name: "The Stone Age (~50,000 BC)",
+        name: "The Stone Age",
+        period: "~50,000 BC",
+        emoji: "🦣",
+        location: "the ancient wilderness",
+        historicNames: ["Grak", "Ugh", "Bork", "Mog", "Thud", "Ogg", "Grug"],
         stories: [
-          "On {day} {month}, in the land that would one day be called {place}, you woke up in a cave, rolled over, and immediately fell off a rock. Your job today? Hunt a mammoth. You missed. Twice. You ended up chasing a squirrel for three hours and came home with a handful of berries. The tribe was not impressed. That evening, you accidentally invented fire by angrily throwing sticks at the ground. Nobody gave you credit.",
-          "It was {day} {month} in ancient {place}. You had one task today: don't get eaten. You almost failed. A sabre-tooth tiger chased you up a tree where you sat for four hours drawing stick figures on bark. Your cave-mates would later call it 'art'. You called it 'the worst Tuesday ever'. On the bright side, you discovered that mammoth fur makes an excellent blanket. On the downside, the mammoth was still in it."
+          "Forget modern {place} — on {day} {month}, {hname} woke up in a damp cave, rolled over, and immediately fell off a rock. The morning was already going badly. Today's mission: hunt a mammoth. {hname} missed. Twice. With a spear that took three days to make. Ended up chasing a squirrel for four hours and came home with a handful of berries and a bruised ego. The tribe was not impressed. That evening, {hname} accidentally invented fire by angrily throwing sticks at the ground. Nobody gave credit. They rarely did.",
+          "On {day} {month}, deep in the ancient wilderness, {hname} had one job: don't get eaten. Almost failed. A sabre-tooth tiger appeared at sunrise, and {hname} ran screaming up the nearest tree, where the next four hours were spent drawing stick figures on bark out of sheer boredom. The tribe would later call it 'art'. {hname} called it 'the worst {month} ever'. On the bright side, mammoth fur makes an excellent blanket. On the downside, the mammoth disagreed and was still nearby."
         ]
       },
       {
-        name: "Ancient Egypt (~2,500 BC)",
+        name: "Ancient Egypt",
+        period: "~2,500 BC",
+        emoji: "🏺",
+        location: "ancient Egypt, along the Nile",
+        historicNames: ["Kha", "Nefer", "Amenhotep", "Nefertari", "Ramose", "Hathor", "Thoth"],
         stories: [
-          "On {day} {month}, in the region known today as {place}, you reported to your shift at the Great Pyramid construction site. Your official title was 'Rock Mover Number 412'. The pyramid was 3% done. Your foreman, a man named Kha-em-waset, kept saying it would be 'just a few more years'. It had been 20 years. You ate bread, drank beer, and argued with a coworker about which pharaoh was more dramatic. Spoiler: all of them.",
-          "It was {day} {month} in the lands near what is now {place}. You were a scribe in ancient Egypt, which sounds fancy until you realize your entire job was writing down how much grain Pharaoh owned. Spoiler: a lot. Today you misspelled 'eternal glory' on an important scroll. You fixed it by drawing a cat over the mistake. Nobody noticed. Or if they did, they didn't say anything because it was a really good cat."
+          "Far from {place}, in the blazing heat of ancient Egypt, {hname} reported for duty at the Great Pyramid construction site on {day} {month}. Official title: 'Rock Mover Number 412'. The pyramid was 4% complete. The foreman, a sweaty man named Kha-em-waset, promised it would be 'just a few more years'. It had been 22 years. {hname} ate bread, drank warm beer, and spent the afternoon arguing with a coworker about whether Pharaoh's new headdress was too tall. It was. Nobody said so out loud.",
+          "On {day} {month}, in ancient Egypt, {hname} was a royal scribe — which sounds impressive until you realize the entire job was cataloguing how much grain the Pharaoh owned. Spoiler: a lot. That morning, {hname} misspelled 'eternal glory' on an official temple scroll. The fix? Draw a cat over the mistake. The cat looked majestic. Nobody questioned it. By noon, three other scribes had started doing the same thing. The walls of Egypt were never quite the same."
         ]
       },
       {
-        name: "The Roman Empire (~100 AD)",
+        name: "The Roman Empire",
+        period: "~100 AD",
+        emoji: "⚔️",
+        location: "the heart of the Roman Empire",
+        historicNames: ["Marcus", "Lucius", "Gaius", "Claudia", "Brutus", "Livia", "Cassius"],
         stories: [
-          "On {day} {month}, in the province that roughly corresponds to {place}, you were a Roman soldier stationed far from home. Your duties today included: building a road (Rome runs on roads), arguing about whether the Emperor was good or terrible, and eating something called garum — a fermented fish sauce — on everything. You complained loudly. Your centurion told you that garum builds character. You did not agree. You built the road anyway.",
-          "It was {day} {month} and you were a merchant in the bustling Roman world near {place}. Today you tried to sell 12 amphorae of olive oil at the market. You sold 3. A senator's wife tried to haggle you down to nothing, and when you refused she had her bodyguard give you a very stern look. You gave her a discount. On the way home, a goat ate your accounting tablet. You considered this a sign from Jupiter."
+          "A world away from {place}, in the Roman Empire on {day} {month}, {hname} was a soldier with one task: build a road. Rome runs on roads. {hname} had opinions about this. Loud ones. The centurion didn't care. Lunch was garum — a fermented fish sauce — poured over everything. {hname} complained for the third time that week. The centurion said garum builds character. {hname} built the road and questioned every life decision that had led to this moment.",
+          "On {day} {month} in Rome, {hname} was a market merchant trying to sell 12 amphorae of olive oil. Sold 3. A senator's wife arrived, examined every single jar, declared the oil 'acceptable at best', and haggled aggressively. {hname} stood firm. Her bodyguard gave a very pointed look. {hname} gave her a discount. On the walk home, a goat ate the accounting tablet. {hname} took it as a sign from Jupiter to take the rest of the day off. Jupiter was not consulted."
         ]
       },
       {
-        name: "The Viking Age (~900 AD)",
+        name: "The Viking Age",
+        period: "~900 AD",
+        emoji: "🛡️",
+        location: "the cold Norse lands of Scandinavia",
+        historicNames: ["Bjorn", "Sigrid", "Ragnar", "Freya", "Ulf", "Astrid", "Gunnar"],
         stories: [
-          "On {day} {month}, in the wild lands near what is now {place}, you set sail on a longboat with 30 other Vikings. The plan was to discover new lands and claim glory. What actually happened: the boat leaked, someone forgot the mead, and you ended up on a very cold beach arguing about directions. You did find a new village, but nobody was home. You left a note. Vikings weren't always what the legends say.",
-          "It was {day} {month} near the region of {place}. As a Viking, your morning started at 4am. You sharpened your axe, braided your beard, and gave a very motivational speech to your chickens. Yes, chickens. Not every Viking was raiding — someone had to make the soup. Today you invented a new recipe involving turnips and dried fish. Your village called it revolting. You called it 'Thursday stew'. History has forgotten it, and perhaps that is for the best."
+          "Far from {place}, on {day} {month}, {hname} set sail from the Norse fjords on a longboat with 30 other Vikings. The plan was glorious: discover new lands, claim fame, return as a legend. What actually happened: the boat leaked on day one. Someone forgot the mead. They ended up on a freezing, foggy beach arguing about which direction was south. They found a village, but nobody was home. {hname} left a politely worded note and sailed back. Not every saga ends with a battle.",
+          "On {day} {month} in Scandinavia, {hname}'s morning began at 4am. Axe sharpened. Beard braided. Motivational speech delivered — to the chickens. Not every Viking was out raiding. Someone had to make the soup. Today {hname} invented a new recipe: turnips, dried fish, and desperation. The village tried it and went very quiet. {hname} called it 'Thursday Stew'. The chickens seemed unmoved. History has mercifully forgotten the recipe."
         ]
       },
       {
-        name: "Medieval Europe (~1200 AD)",
+        name: "Medieval Europe",
+        period: "~1200 AD",
+        emoji: "🏰",
+        location: "the muddy kingdoms of medieval Europe",
+        historicNames: ["Edmund", "Mildred", "Aldric", "Berta", "Hugh", "Agnes", "Oswin"],
         stories: [
-          "On {day} {month}, in the kingdom that would become {place}, you were a peasant farmer. You woke before sunrise, fed the pigs (who had better sleeping arrangements than you), and trudged through mud to tend crops you didn't fully own. The lord of the manor rode by on a horse, looked at your field, nodded vaguely, and rode off. That nod represented your entire salary review for the year. Later, a traveling merchant sold you a 'magic potion' for 3 coins. It was vinegar.",
-          "It was {day} {month} in the medieval lands of {place}. You were a castle cook, which was exciting right up until the king decided he wanted 'something different' for the feast. You had 47 minutes and one very confused goose. You somehow pulled it off with roasted goose, a bread sculpture of a dragon, and a stew that you confidently named something in Latin. The king loved it. You had no idea what you had made. You never told anyone."
+          "Nowhere near {place}, in the sodden fields of medieval Europe, {hname} the peasant woke before sunrise on {day} {month}. Fed the pigs — who had better sleeping arrangements. Trudged through ankle-deep mud to tend crops that technically belonged to the lord. Said lord rode by on a horse, looked at the field, nodded vaguely, and left. That nod was the annual performance review. Later, a travelling merchant sold {hname} a 'miraculous healing potion' for 3 coins. It was vinegar. Again.",
+          "On {day} {month} in a medieval castle nowhere near {place}, {hname} was the head cook. The job was fine until the king announced — 47 minutes before the feast — that he wanted 'something surprising'. {hname} had one goose, half a wheel of cheese, and a strong sense of self-preservation. Somehow produced: roasted goose, a bread sculpture of a dragon, and a stew named something in Latin on the spot. The king loved it. {hname} had no idea what had been made and never told a soul."
         ]
       },
       {
-        name: "Ancient China (~200 BC)",
+        name: "Ancient China",
+        period: "~200 BC",
+        emoji: "🏯",
+        location: "ancient China, along the Yellow River",
+        historicNames: ["Wei", "Mei", "Jun", "Bao", "Xiu", "Ping", "Liang"],
         stories: [
-          "On {day} {month}, in the eastern lands near {place}, you were a civil servant taking the Imperial Examination. You had studied for 8 years. The exam lasted 3 days, and you had to write it in a tiny locked booth. On day two, you accidentally knocked over your ink. You spent 6 hours rewriting an essay on the virtues of order and discipline while covered in ink. You passed anyway. The examiner said your calligraphy showed 'character'.",
-          "It was {day} {month} and you were helping build the Great Wall near the ancient lands of {place}. Every morning, someone would point at the horizon and say 'almost done'. It was not almost done. You had developed very strong opinions about rocks, mortar, and mountains. On this particular day, you dropped a stone on your sandal, invented a word that would survive 2,000 years, and ate cold rice for the 200th day in a row."
+          "Not in {place} but in ancient China, on {day} {month}, {hname} was sitting the Imperial Examination. Eight years of study for three days of testing in a small locked booth. On day two, the ink was knocked over. Six hours were spent rewriting an essay on the virtues of discipline — while covered in ink, smelling of ink, and silently furious about ink. Passed anyway. The examiner noted the calligraphy showed 'great emotional depth'. {hname} did not explain.",
+          "On {day} {month} in ancient China, {hname} was assigned to the Great Wall. Every morning, a supervisor pointed at the horizon and said 'nearly finished'. It was not nearly finished. {hname} had developed firm opinions about rocks, about mortar, and about mountains in general. On this particular day, a stone landed on one sandal, a new word was invented that would outlast the dynasty, and dinner was cold rice for the 200th consecutive evening. The wall, at least, was coming along."
+        ]
+      },
+      {
+        name: "The Aztec Empire",
+        period: "~1400 AD",
+        emoji: "🌞",
+        location: "the great Aztec Empire of Mesoamerica",
+        historicNames: ["Itzli", "Xochitl", "Cuauhtli", "Citlali", "Tlalli", "Ehecatl", "Coatl"],
+        stories: [
+          "A long way from {place}, in the Aztec capital of Tenochtitlan, {hname} woke on {day} {month} to the sound of priests arguing on the pyramid steps about the schedule. Again. {hname}'s job was market trader — selling cacao, chilli, and very strong opinions about squash. Business was brisk until a jaguar warrior walked through the stall and knocked over the entire cacao display. Did not apologise. Was a jaguar warrior. {hname} rebuilt the stall in silence and charged everyone else slightly more for the rest of the day.",
+          "On {day} {month}, deep in the Aztec Empire, {hname} was a junior scribe working on the calendar. The calendar was already complicated. Today the head astronomer announced a small correction was needed. The correction turned out to be three weeks of recalculation. {hname} asked if this would affect the festival schedule. The astronomer looked alarmed. It would affect the festival schedule. Nobody slept that night."
         ]
       }
     ];
 
+    // Pick a historic name influenced by first letter of user's name
+    function getHistoricName(userName, eraNames) {
+      if (userName && userName.trim().length > 0) {
+        const initial = userName.trim()[0].toUpperCase().charCodeAt(0);
+        return eraNames[initial % eraNames.length];
+      }
+      return eraNames[Math.floor(Math.random() * eraNames.length)];
+    }
+
     function generateStory() {
-      const dob = document.getElementById("dob").value;
+      const name  = document.getElementById("name").value.trim();
+      const dob   = document.getElementById("dob").value;
       const place = document.getElementById("place").value.trim();
 
       if (!dob || !place) {
-        alert("Please fill in both your date of birth and place of birth!");
+        alert("Please fill in at least your Date of Birth and Place of Birth!");
         return;
       }
 
-      const date = new Date(dob);
-      const day = date.getDate();
-      const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-      const month = monthNames[date.getMonth()];
+      const date  = new Date(dob);
+      const day   = date.getDate();
+      const months = ["January","February","March","April","May","June",
+                      "July","August","September","October","November","December"];
+      const month = months[date.getMonth()];
 
       // Pick a random era
       const era = eras[Math.floor(Math.random() * eras.length)];
-      // Pick a random story from that era
+
+      // Pick a random story
       const template = era.stories[Math.floor(Math.random() * era.stories.length)];
 
-      // Fill in the placeholders
+      // Get era-appropriate name for this user
+      const hname = getHistoricName(name, era.historicNames);
+
+      // Fill placeholders
       const story = template
-        .replace(/{day}/g, day)
+        .replace(/{day}/g,   day)
         .replace(/{month}/g, month)
-        .replace(/{place}/g, place);
+        .replace(/{place}/g, place)
+        .replace(/{hname}/g, hname);
 
-      document.getElementById("eraTitle").textContent = era.name;
-      document.getElementById("storyText").textContent = story;
-      document.getElementById("storyBox").style.display = "block";
+      // Update UI
+      document.getElementById("eraEmoji").textContent    = era.emoji;
+      document.getElementById("eraName").textContent     = `${era.name} (${era.period})`;
+      document.getElementById("eraLocation").textContent = `📍 ${era.location}`;
+      document.getElementById("historicNameTag").textContent = `Your historic name: ${hname}`;
+      document.getElementById("storyText").textContent   = story;
 
-      // Scroll to story
-      document.getElementById("storyBox").scrollIntoView({ behavior: "smooth" });
+      const card = document.getElementById("storyCard");
+      card.style.display = "block";
+      card.style.animation = "none";
+      void card.offsetWidth; // reflow to restart animation
+      card.style.animation = "fadeIn 0.5s ease";
+
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   </script>
 
